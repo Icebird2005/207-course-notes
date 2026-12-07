@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 /**
  * Exercise (Chapter 5: Java Gotchas and Subtleties) — shadowing, array copying,
  * and autoboxing.
@@ -29,7 +31,7 @@ public class Gotchas {
    */
   public void setName(String name) {
     // TODO: assign the parameter to the FIELD (hint: use `this`).
-    name = name;
+    this.name = name;
   }
 
   /**
@@ -43,7 +45,15 @@ public class Gotchas {
   public static int[][] deepCopy(int[][] grid) {
     // TODO: build a new outer array and copy EACH inner array too, so that
     //       nothing is shared with `grid`.
-    return grid.clone();
+    if (grid == null) {
+      return null;
+    }
+
+    int[][] result = new int[grid.length][grid[0].length];
+    for (int i = 0; i < grid.length; i++) {
+      result[i] = grid[i].clone();
+    }
+    return result;
   }
 
   /**
@@ -58,6 +68,6 @@ public class Gotchas {
    */
   public static boolean sameValue(Integer a, Integer b) {
     // TODO: compare the VALUES, not the references.
-    return a == b;
+    return Objects.equals(a, b);
   }
 }
